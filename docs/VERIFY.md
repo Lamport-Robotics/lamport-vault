@@ -135,6 +135,11 @@ transfer hook cannot leave a vault. The fix is on chain once a build of `main` f
 deployed, tagged and written down here. A local `anchor build` of it is 1 008 bytes smaller than the
 one before (340 808 against 341 816), so it fits the 350 000 bytes already allocated.
 
+That deployment now waits for a toolchain change. Devnet (slot 528 768 000) and mainnet stopped accepting new
+deployments of SBPF v0, v1 and v2 programs (SIMD-0500), and `verify.yml` still builds v0 ELFs (`e_flags` 0).
+Programs already on chain keep running. A redeploy needs the verifiable build, `scripts/verify-deploy.sh` and
+the LiteSVM suite moved to SBPF v3 first, with the compute-unit figures measured again.
+
 A laptop `anchor build` of the same source gives another ELF than the Docker build (the registry's
 earlier `3480ae2d…` hash was one); from this tag on, what is on chain is always the CI artifact, so
 `solana-verify verify-from-repo` at the tagged commit is the check that counts.

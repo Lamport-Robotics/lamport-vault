@@ -28,6 +28,7 @@
     "toml": ">=5.0.1",
     "js-yaml": "^4.3.2",
     "serialize-javascript": ">=7.1.3",
-    "minimatch": "^11.0.8"
+    "minimatch": "^11.0.8",
+    "glob": "^14.0.6"
   }
 }
